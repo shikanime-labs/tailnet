@@ -92,7 +92,7 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:inference", "tag:web", "tag:authelia", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:matrix", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics"],
+			"dst":  ["tag:inference", "tag:web", "tag:authelia", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:matrix", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:blocky"],
 			"ip":  ["443", "80"],
 		},
 		{
