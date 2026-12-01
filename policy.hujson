@@ -112,17 +112,17 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:bittorrent"],
+			"dst":  ["tag:qbittorrent"],
 			"ip":  ["6881"],
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:ftp"],
-			"ip":  ["12000-12099", "21", "990"],
+			"dst":  ["tag:copyparty"],
+			"ip":  ["12000-12099", "21", "990", "22"],
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:ftp", "tag:git", "tag:ssh"],
+			"dst":  ["tag:forgejo"],
 			"ip":  ["22"],
 		},
 		{
@@ -324,12 +324,8 @@
 		"tag:deluge":            ["tag:k8s-operator"],
 		"tag:sonarr":            ["tag:k8s-operator"],
 		"tag:copyparty":         ["tag:k8s-operator"],
-		"tag:bittorrent":        ["tag:k8s-operator"],
 		"tag:matrix":            ["tag:k8s-operator"],
 		"tag:syncthing":         ["tag:k8s-operator"],
-		"tag:git":               ["tag:k8s-operator"],
-		"tag:ftp":               ["tag:k8s-operator"],
-		"tag:ssh":               ["tag:k8s-operator"],
 		"tag:egress":              ["tag:k8s-operator"],
 	},
 
