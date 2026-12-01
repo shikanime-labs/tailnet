@@ -92,7 +92,7 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:inference", "tag:web", "tag:authelia", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:matrix", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:blocky"],
+			"dst":  ["tag:inference", "tag:web", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
 			"ip":  ["443", "80"],
 		},
 		{
@@ -356,27 +356,21 @@
 			"deny": ["tag:automata:8642"],
 		},
 		{
-			// Restricted tier (arr stack, sync, flux, webhook) is admin-only.
+			// Control plane (automata, flux, mirrors, webhook, sync) is admin-only.
 			"src":  "member.example@shikanime.studio",
 			"deny": [
 				"tag:automata:443",
-				"tag:bazarr:443",
 				"tag:flux-operator:443",
 				"tag:flux-receivers:443",
 				"tag:gitea-mirror:443",
-				"tag:lidarr:443",
-				"tag:maintainerr:443",
-				"tag:metatube:443",
-				"tag:prowlarr:443",
 				"tag:syncthing:443",
 				"tag:telsha-webhook:443",
-				"tag:whisparr:443",
 			],
 		},
 		{
 			// Members cannot sync with Syncthing peers.
 			"src":  "member.example@shikanime.studio",
-			"deny": ["tag:syncthing:22000", "tag:syncthing:21027"],
+			"deny": ["tag:syncthing:443", "tag:syncthing:22000", "tag:syncthing:21027"],
 		},
 
 		// --- autogroup:it-admin path (stand-in: the owner identity) ---
@@ -396,7 +390,7 @@
 			"accept": ["tag:automata:22", "tag:automata:8642", "tag:automata:9900"],
 		},
 		{
-			// Admins reach the restricted tier (arr stack, sync, flux, webhook).
+			// Admins reach the control plane and the consumer tier.
 			"src":    "shikanime.deva@gmail.com",
 			"accept": [
 				"tag:automata:443",
