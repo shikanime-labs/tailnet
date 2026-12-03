@@ -46,7 +46,8 @@ line: <policy.hujson line>
 | `tag:<x>`                                  | a node carrying tag `x`       |
 | `10.244.0.0/16`, `fd00::/108`              | pod/cluster CIDR              |
 
-Each `src`/`dst` array is a union. `[a, b]` matches a _or_ b, not both. A grant with `src: ["autogroup:it-admin", "tag:workstation"]`
+Each `src`/`dst` array is a union. `[a, b]` matches a _or_ b, not both.
+A grant with `src: ["autogroup:it-admin", "tag:workstation"]`
 therefore applies to it-admin **or** any workstation node.
 
 ## Boundaries
