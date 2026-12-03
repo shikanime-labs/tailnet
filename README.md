@@ -14,9 +14,11 @@ stored in GitHub.
    [the admin console](https://login.tailscale.com/admin/acls/file) over
    `policy.hujson`. `apply` overwrites control unconditionally, so shipping an
    unverified file replaces the live ACL.
+
 2. Create a federated identity with the `policy_file` scope in
    [keys settings](https://login.tailscale.com/admin/settings/keys) and bind it
    to this repository's issuer.
+
 3. Set the repository variables:
 
    | Variable                    | Value                               |
