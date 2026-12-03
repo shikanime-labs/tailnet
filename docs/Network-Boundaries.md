@@ -203,7 +203,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 
 - `tag:web` → `funnel`, ingress from the public internet. line 219.
 - `[autogroup:member, tag:machine]` → `drive:share`, `drive:access`. line 223.
-- Three fixed IPs → `mullvad`, exit via Tailscale and Mullvad. lines 211-221.
+- Three fixed IPs → `mullvad`, exit via Tailscale and Mullvad. lines 226-237.
 
 ### Tag-Ownership DAG and Blast Radius
 
@@ -252,7 +252,7 @@ Reachable from outside the tailnet:
   attribute grants `tag:web` nodes permission to serve Funnel; the four
   Funnel Ingresses on `:443` (flux-receivers, matrix ×2, copyparty) are the
   enabled ports. Keep them to what must be public.
-- **Mullvad exit nodes**, lines 211-221 — named IPs route egress through
+- **Mullvad exit nodes**, lines 226-237 — named IPs route egress through
   Mullvad. This is not an inbound surface.
 - **`autogroup:internet`**, line 89 — members (and machines) may egress to the
   internet. It is not an inbound path.
