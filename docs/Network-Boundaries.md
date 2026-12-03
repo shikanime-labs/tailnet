@@ -248,11 +248,10 @@ Blast-radius notes:
 
 Reachable from outside the tailnet:
 
-- **Funnel on four service tags**, line 219 — the only nodeAttrs ingress. The
-  attribute grants those nodes permission to serve Funnel. Exposure exists
-  only for the ports a Funnel config enables. Today those ports are the four
-  Funnel Ingresses on `:443`: flux-receivers, matrix ×2, copyparty. Keep them
-  to what must be public.
+- **Funnel on `tag:web`**, lines 218-221 — the only nodeAttrs ingress. The
+  attribute grants `tag:web` nodes permission to serve Funnel; the four
+  Funnel Ingresses on `:443` (flux-receivers, matrix ×2, copyparty) are the
+  enabled ports. Keep them to what must be public.
 - **Mullvad exit nodes**, lines 211-221 — named IPs route egress through
   Mullvad. This is not an inbound surface.
 - **`autogroup:internet`**, line 89 — members (and machines) may egress to the
@@ -325,9 +324,11 @@ until the fleet hosts' model traffic was measured. It is now a grant
   removed. The `test` job now passes.
 - **G2 — member `accept` assertion removed.** The prior `tests` asserted
   `member.example@shikanime.studio` _accepts_ `tag:web:443`. A non-existent
-  stand-in email resolves to no grants, so Tailscale drops the traffic. No
-  tailnet grant targets `tag:web`. It marks Funnel-exposed nodes, whose
-  traffic arrives from the internet. The assertion was invalid and was removed.
+  stand-in email resolves to no grants, so Tailscale drops the traffic. The
+  assertion was invalid and was removed. Current grants do target
+  `tag:web`: the consumer tier reaches `tag:web:443` (line 110) and the tag
+  marks Funnel-exposed nodes whose traffic arrives from the internet
+  (lines 218-221).
 - **G4 — `tests` are now CI-enforced and green.** PR #12's corrected `tests`
   block passes the `test` job, so the remaining invariants are proven, not
   assumed.
