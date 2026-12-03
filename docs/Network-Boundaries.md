@@ -56,7 +56,6 @@ therefore applies to it-admin **or** any workstation node.
 - `k8s-impersonate-automata` — `tag:automata` → `tag:k8s-operator`.
   cap `tailscale.com/cap/kubernetes` impersonate `tailscale:automata`.
   line 32. Rationale: scoped cluster access for the automata gateway.
-
 - `k8s-impersonate` — it-admin → `tag:k8s-operator`.
   cap `tailscale.com/cap/kubernetes` impersonate `system:masters`.
   line 17. Rationale: admin cluster control.
@@ -124,7 +123,9 @@ those public nodes, so the tailnet path to them stays usable.
 `tag:blocky` joined the list so members can reach the DNS resolver over HTTPS
 (DoH on 443). #88 added the arr stack tags (`bazarr`, `lidarr`,
 `maintainerr`, `metatube`, `prowlarr`, `whisparr`): the consumer tier.
-#86 replaced the generic protocol tags (`ftp`, `git`, `ssh`, `bittorrent`)
+
+## 86 replaced the generic protocol tags (`ftp`, `git`, `ssh`, `bittorrent`)
+
 with service tags: FTP lanes merged into `tag:copyparty` (port 22 included),
 git-over-SSH became `tag:forgejo:22`, BitTorrent became `tag:qbittorrent`.
 Syncthing is no longer on this list — it moved to the Restricted Tier above.
@@ -173,7 +174,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 - `k8s-egress-web` — `tag:egress` → the per-service web tags, `tag:web`
   `:443`. line 206. Rationale: tailscale-operator egress proxies carry
   cluster pod traffic out to tailnet services (manifests milestone
-  *Tailscale-native cluster egress*), so they must reach the app proxies the
+  _Tailscale-native cluster egress_), so they must reach the app proxies the
   pods dial.
 - `k8s-egress-dns` — `tag:egress` → `tag:blocky:53`. line 211. Rationale:
   blocky is the tailnet resolver, so egress proxies must reach it on 53 as
@@ -183,7 +184,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   deny the pivot paths a compromised egress proxy might try: `tag:machine:22`,
   `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:9091`.
 
-### SSH
+#### SSH
 
 | id            | src                                     | dst              | users         | action | line |
 | ------------- | --------------------------------------- | ---------------- | ------------- | ------ | ---- |
@@ -191,19 +192,19 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 | `ssh-builder` | `[autogroup:it-admin, tag:machine]`     | `tag:server`     | builder       | accept | 248   |
 | `ssh-self`    | `autogroup:member`                      | `autogroup:self` | nonroot       | check  | 254   |
 
-### autoApprovers
+#### autoApprovers
 
 - Routes `10.244.0.0/16`, `fd00::/108` → `tag:k8s-node`. line 7.
 - Exit node → `tag:server`. line 11.
 - Service `svc:nishir` → `tag:k8s-node`. line 12.
 
-### nodeAttrs
+#### nodeAttrs
 
 - `tag:web` → `funnel`, ingress from the public internet. line 219.
 - `[autogroup:member, tag:machine]` → `drive:share`, `drive:access`. line 223.
 - Three fixed IPs → `mullvad`, exit via Tailscale and Mullvad. lines 211-221.
 
-## Tag-Ownership DAG and Blast Radius
+### Tag-Ownership DAG and Blast Radius
 
 `tagOwners` decides who may apply a tag. Only `autogroup:it-admin`,
 `tag:machine`, and the children of `tag:machine` own tags. The cluster
@@ -242,7 +243,7 @@ Blast-radius notes:
   transfer, AI ingress. It cannot tag `machine` directly, which bounds
   lateral escalation to infra.
 
-## External Attack Surface
+### External Attack Surface
 
 Reachable from outside the tailnet:
 
@@ -258,7 +259,7 @@ Reachable from outside the tailnet:
 
 Inbound-from-internet is limited to Funnel. Everything else is tailnet-only.
 
-### Reachability at a Glance
+#### Reachability at a Glance
 
 ```mermaid
 flowchart LR
@@ -290,11 +291,11 @@ flowchart LR
     class WEB internet;
 ```
 
-## Security-Posture Findings
+### Security-Posture Findings
 
 The findings come from the committed `policy.hujson`. No live diff was performed.
 
-### Passed Invariants
+#### Passed Invariants
 
 The non-user deny tests encode correct zero-trust backstops:
 `tag:web`→`tag:inference:443` drop at line 435,
@@ -304,7 +305,7 @@ committed grants. `tag:machine`→`tag:inference:443` was a fourth assertion
 until the fleet hosts' model traffic was measured. It is now a grant
 (`machine-services`, line 186).
 
-### Open Gaps
+#### Open Gaps
 
 - **G3 — file has drifted from the admin console.** The CI `test` job still
   warns "policy file was modified externally in the admin console." The
@@ -313,7 +314,7 @@ until the fleet hosts' model traffic was measured. It is now a grant
   already widen or narrow the boundaries above. G1, G2, and G4 below are now
   closed by PR #12.
 
-### Closed Gaps
+#### Closed Gaps
 
 - **G1 — admin `deny` assertions removed.** The prior `tests` asserted that
   `shikanime.deva@gmail.com`, the it-admin stand-in, was _dropped_ from
@@ -330,12 +331,12 @@ until the fleet hosts' model traffic was measured. It is now a grant
   block passes the `test` job, so the remaining invariants are proven, not
   assumed.
 
-### Recommended Remediation
+#### Recommended Remediation
 
 1. Re-export the live ACL from the admin console and diff against this file.
    Reconcile before any policy change. That closes G3.
 
-## References
+### References
 
 - [`policy.hujson`](../policy.hujson) — source of truth
 - [Tailscale ACL docs](https://tailscale.com/kb/1018/acls)
