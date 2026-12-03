@@ -55,7 +55,7 @@ therefore applies to it-admin **or** any workstation node.
 
 - `k8s-impersonate-automata` — `tag:automata` → `tag:k8s-operator`.
   cap `tailscale.com/cap/kubernetes` impersonate `tailscale:automata`.
-  line 34. Rationale: scoped cluster access for the automata gateway.
+  line 32. Rationale: scoped cluster access for the automata gateway.
 
 - `k8s-impersonate` — it-admin → `tag:k8s-operator`.
   cap `tailscale.com/cap/kubernetes` impersonate `system:masters`.
@@ -65,7 +65,7 @@ therefore applies to it-admin **or** any workstation node.
 
 ### Drive Shares
 
-- `member-drive-rw-self` — member → `autogroup:self`, cap `drive` rw. line 32.
+- `member-drive-rw-self` — member → `autogroup:self`, cap `drive` rw. line 50.
 - `machine-drive-ro` — member + machine → member + machine, cap `drive` ro.
   line 61.
 - `admin-drive-rw` — it-admin + workstation → member + machine, cap `drive` rw.
