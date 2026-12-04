@@ -37,5 +37,3 @@ the generated files. Run `nix fmt` before shipping.
 
 - `policy.hujson` — tailnet ACL, tag owners, SSH rules, and policy tests
 - `flake.nix` — devenv shell and the generated `Tailnet` workflow
-
-dry-run: ruleset acceptance test
