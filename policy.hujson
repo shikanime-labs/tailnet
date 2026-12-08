@@ -107,7 +107,7 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:inference", "tag:web", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
+			"dst":  ["tag:inference", "tag:web", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:flux-receivers", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
 			"ip":  ["443", "80"],
 		},
 		{
@@ -216,7 +216,7 @@
 
 	"nodeAttrs": [
 		{
-			"target": ["tag:web"],
+			"target": ["tag:flux-receivers", "tag:matrix", "tag:web"],
 			"attr":   ["funnel"],
 		},
 		{
@@ -432,6 +432,17 @@
 		{
 			// Funnel-exposed public nodes stay isolated from internal services.
 			"src":  "tag:web",
+			"deny": ["tag:inference:443"],
+		},
+		{
+			// Funnel-exposed ingress proxies (matrix, flux-receivers) carry
+			// their service tags after re-registration; the isolation
+			// invariant follows the tags, not the device.
+			"src":  "tag:matrix",
+			"deny": ["tag:inference:443"],
+		},
+		{
+			"src":  "tag:flux-receivers",
 			"deny": ["tag:inference:443"],
 		},
 		{
