@@ -29,6 +29,21 @@
 			}
 		},
 		{
+			"src":  ["tag:automata"],
+			"dst":  ["tag:k8s-operator"],
+			"app": {
+			   "tailscale.com/cap/kubernetes": [
+			      {
+			         "impersonate": {
+			            "groups": [
+			               "automata"
+			            ]
+			         }
+			      }
+			   ]
+			}
+		},
+		{
 			"src":  ["autogroup:member"],
 			"dst":  ["autogroup:self"],
 			"app": {
