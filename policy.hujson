@@ -36,7 +36,7 @@
 			      {
 			         "impersonate": {
 			            "groups": [
-			               "tailscale:automata"
+			               "automata"
 			            ]
 			         }
 			      }
@@ -216,7 +216,7 @@
 
 	"nodeAttrs": [
 		{
-			"target": ["tag:flux-receivers", "tag:matrix", "tag:web"],
+			"target": ["tag:web"],
 			"attr":   ["funnel"],
 		},
 		{
@@ -432,17 +432,6 @@
 		{
 			// Funnel-exposed public nodes stay isolated from internal services.
 			"src":  "tag:web",
-			"deny": ["tag:inference:443"],
-		},
-		{
-			// Funnel-exposed ingress proxies (matrix, flux-receivers) carry
-			// their service tags after re-registration; the isolation
-			// invariant follows the tags, not the device.
-			"src":  "tag:matrix",
-			"deny": ["tag:inference:443"],
-		},
-		{
-			"src":  "tag:flux-receivers",
 			"deny": ["tag:inference:443"],
 		},
 		{
