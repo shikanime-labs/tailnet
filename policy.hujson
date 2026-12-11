@@ -107,7 +107,7 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:inference", "tag:web", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:flux-receivers", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
+			"dst":  ["tag:inference", "tag:web", "tag:aperture", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:flux-receivers", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
 			"ip":  ["443", "80"],
 		},
 		{
