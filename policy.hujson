@@ -166,6 +166,11 @@
 			"ip":  ["443"],
 		},
 		{
+			"src":  ["tag:aperture"],
+			"dst":  ["tag:inference"],
+			"ip":  ["443"],
+		},
+		{
 			// Hermes desktop SSH gateway (automata.i.shikanime.studio) reaching
 			// member devices and workstations over native sshd.
 			"src":  ["tag:automata"],
@@ -309,6 +314,7 @@
 		"tag:k8s-node":          ["tag:machine"],
 		"tag:k8s-operator":      ["tag:machine"],
 		"tag:automata":          ["tag:machine", "tag:k8s-operator"],
+		"tag:aperture":          ["autogroup:it-admin"],
 		"tag:blocky":            ["tag:k8s-operator"],
 		"tag:catbox":            ["tag:k8s-operator"],
 		"tag:web":               ["tag:k8s-operator"],
@@ -433,6 +439,10 @@
 			// Funnel-exposed public nodes stay isolated from internal services.
 			"src":  "tag:web",
 			"deny": ["tag:inference:443"],
+		},
+		{
+			"src":    "tag:aperture",
+			"accept": ["tag:inference:443"],
 		},
 		{
 			// Pods may not pivot into node SSH.
