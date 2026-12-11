@@ -229,14 +229,6 @@
 			"attr":   ["drive:share", "drive:access"],
 		},
 		{
-			"target": ["100.117.159.56"],
-			"attr":   ["mullvad"],
-		},
-		{
-			"target": ["100.77.66.124"],
-			"attr":   ["mullvad"],
-		},
-		{
 			"target": ["100.74.220.28"],
 			"attr":   ["mullvad"],
 		},
@@ -342,7 +334,6 @@
 		"tag:victoria-metrics":     ["tag:k8s-operator"],
 		"tag:whisparr":             ["tag:k8s-operator"],
 		"tag:jellyfin":          ["tag:k8s-operator"],
-		"tag:deluge":            ["tag:k8s-operator"],
 		"tag:sonarr":            ["tag:k8s-operator"],
 		"tag:copyparty":         ["tag:k8s-operator"],
 		"tag:matrix":            ["tag:k8s-operator"],
