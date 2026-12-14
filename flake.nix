@@ -111,7 +111,7 @@
                 ];
               };
               apply = {
-                "if" = "\${{ github.event_name != 'pull_request' }}";
+                "if" = "\${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}";
                 runs-on = "ubuntu-latest";
                 needs = "test";
                 steps = [
