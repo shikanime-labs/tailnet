@@ -237,9 +237,15 @@
 	"ssh": [
 		{
 			"action": "accept",
-			"src":    ["autogroup:it-admin", "tag:automata"],
-			"dst":    ["tag:machine"],
+			"src":    ["autogroup:it-admin"],
+			"dst":    ["tag:machine", "tag:workstation"],
 			"users":  ["autogroup:nonroot", "root"],
+		},
+		{
+			"action": "accept",
+			"src":    ["tag:automata"],
+			"dst":    ["tag:machine", "tag:workstation"],
+			"users":  ["autogroup:nonroot"],
 		},
 		{
 			"action": "accept",
