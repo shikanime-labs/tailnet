@@ -242,7 +242,7 @@
 		{
 			"action": "accept",
 			"src":    ["tag:automata"],
-			"dst":    ["tag:machine", "tag:workstation", "autogroup:member"],
+			"dst":    ["tag:machine", "tag:workstation"],
 			"users":  ["autogroup:nonroot"],
 		},
 		{
@@ -422,10 +422,6 @@
 		{
 			"src":  "tag:k8s-node",
 			"deny": ["tag:machine:22"],
-		},
-		{
-			"src":    "tag:automata",
-			"accept": ["100.118.46.28:22"],
 		},
 		{
 			"src":  "tag:machine",
