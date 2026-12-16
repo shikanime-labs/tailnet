@@ -244,7 +244,7 @@
 		{
 			"action": "accept",
 			"src":    ["tag:automata"],
-			"dst":    ["tag:machine", "tag:workstation", "autogroup:member"],
+			"dst":    ["tag:workstation"],
 			"users":  ["autogroup:nonroot"],
 		},
 		{
@@ -266,6 +266,11 @@
 			"src":    "shikanime.deva@gmail.com",
 			"dst":    ["tag:machine"],
 			"accept": ["autogroup:nonroot", "root"],
+		},
+		{
+			"src":    "tag:automata",
+			"dst":    ["tag:workstation"],
+			"accept": ["autogroup:nonroot"],
 		},
 		{
 			"src":    "shikanime.deva@gmail.com",
