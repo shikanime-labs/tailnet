@@ -92,7 +92,7 @@
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["autogroup:member", "tag:machine", "tag:catbox"],
+			"dst":  ["autogroup:member", "tag:machine"],
 			"ip":  ["22", "3389", "5900"],
 		},
 		{
@@ -112,7 +112,7 @@
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["tag:automata", "tag:bazarr", "tag:flux-operator", "tag:flux-receivers", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:prowlarr", "tag:syncthing", "tag:telsha-webhook", "tag:whisparr"],
+			"dst":  ["tag:automata", "tag:bazarr", "tag:flux-operator", "tag:flux-receivers", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:prowlarr", "tag:syncthing", "tag:whisparr"],
 			"ip":  ["443", "80"],
 		},
 		{
@@ -268,11 +268,6 @@
 			"accept": ["autogroup:nonroot", "root"],
 		},
 		{
-			"src":    "shikanime.deva@gmail.com",
-			"dst":    ["tag:catbox"],
-			"deny":   ["autogroup:nonroot", "root"],
-		},
-		{
 			"src":    "tag:machine",
 			"dst":    ["tag:server"],
 			"accept": ["builder"],
@@ -297,11 +292,6 @@
 			"dst":    ["member.example@shikanime.studio"],
 			"deny":   ["autogroup:nonroot", "root"],
 		},
-		{
-			"src":    "member.example@shikanime.studio",
-			"dst":    ["tag:catbox"],
-			"deny":   ["root", "autogroup:nonroot", "builder"],
-		},
 	],
 
 	"tagOwners": {
@@ -314,7 +304,6 @@
 		"tag:automata":          ["tag:machine", "tag:k8s-operator"],
 		"tag:aperture":          ["autogroup:it-admin"],
 		"tag:blocky":            ["tag:k8s-operator"],
-		"tag:catbox":            ["tag:k8s-operator"],
 		"tag:web":               ["tag:k8s-operator"],
 		"tag:authelia":             ["tag:k8s-operator"],
 		"tag:bazarr":               ["tag:k8s-operator"],
@@ -334,7 +323,6 @@
 		"tag:qbittorrent":          ["tag:k8s-operator"],
 		"tag:radarr":               ["tag:k8s-operator"],
 		"tag:seerr":                ["tag:k8s-operator"],
-		"tag:telsha-webhook":       ["tag:k8s-operator"],
 		"tag:vaultwarden":          ["tag:k8s-operator"],
 		"tag:victoria-logs":        ["tag:k8s-operator"],
 		"tag:victoria-metrics":     ["tag:k8s-operator"],
@@ -382,7 +370,6 @@
 				"tag:flux-receivers:443",
 				"tag:gitea-mirror:443",
 				"tag:syncthing:443",
-				"tag:telsha-webhook:443",
 			],
 		},
 		{
@@ -421,7 +408,6 @@
 				"tag:metatube:443",
 				"tag:prowlarr:443",
 				"tag:syncthing:443",
-				"tag:telsha-webhook:443",
 				"tag:whisparr:443",
 			],
 		},
