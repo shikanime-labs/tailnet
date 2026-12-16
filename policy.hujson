@@ -171,8 +171,6 @@
 			"ip":  ["443"],
 		},
 		{
-			// Hermes desktop SSH gateway (automata.i.shikanime.studio) reaching
-			// member devices and workstations over native sshd.
 			"src":  ["tag:automata"],
 			"dst":  ["autogroup:member", "tag:workstation"],
 			"ip":  ["22"],
@@ -351,7 +349,7 @@
 	// broad allow-list grants above do NOT leak into sensitive scopes. If a
 	// future edit accidentally widens access, the `test` job fails before apply.
 	//
-	// Tailscale `tests` reject autogroups as `src` (FR tailscale/tailscale#4416),
+	// Tailscale `tests` reject autogroups as `src`,
 	// so roles are represented by concrete stand-in identities:
 	//   - member path: member.example@shikanime.studio (a neutral placeholder)
 	//   - it-admin path: shikanime.deva@gmail.com (the owner identity)
