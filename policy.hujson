@@ -59,7 +59,7 @@
 		},
 		{
 			"src":  ["autogroup:member", "tag:machine"],
-			"dst":  ["autogroup:member", "tag:machine"],
+			"dst":  ["tag:machine"],
 			"app": {
 			   "tailscale.com/cap/drive": [
 			      {
@@ -73,7 +73,7 @@
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["autogroup:member", "tag:machine"],
+			"dst":  ["tag:machine"],
 			"app": {
 			   "tailscale.com/cap/drive": [
 			      {
@@ -92,12 +92,12 @@
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["autogroup:member", "tag:machine", "tag:catbox"],
+			"dst":  ["tag:machine", "tag:catbox"],
 			"ip":  ["22", "3389", "5900"],
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["autogroup:member", "tag:automata"],
+			"dst":  ["tag:automata"],
 			"ip":  ["22", "8642", "9119", "9900"],
 		},
 		{
@@ -157,7 +157,7 @@
 		},
 		{
 			"src":  ["tag:inference"],
-			"dst":  ["autogroup:member", "tag:workstation"],
+			"dst":  ["tag:workstation"],
 			"ip":  ["1234"],
 		},
 		{
@@ -171,10 +171,8 @@
 			"ip":  ["443"],
 		},
 		{
-			// Hermes desktop SSH gateway (automata.i.shikanime.studio) reaching
-			// member devices and workstations over native sshd.
 			"src":  ["tag:automata"],
-			"dst":  ["autogroup:member", "tag:workstation"],
+			"dst":  ["tag:workstation"],
 			"ip":  ["22"],
 		},
 		{
@@ -347,34 +345,21 @@
 		"tag:egress":              ["tag:k8s-operator"],
 	},
 
-	// CI-enforced zero-trust invariants. These deny tests assert that the
-	// broad allow-list grants above do NOT leak into sensitive scopes. If a
-	// future edit accidentally widens access, the `test` job fails before apply.
-	//
-	// Tailscale `tests` reject autogroups as `src` (FR tailscale/tailscale#4416),
-	// so roles are represented by concrete stand-in identities:
-	//   - member path: member.example@shikanime.studio (a neutral placeholder)
-	//   - it-admin path: shikanime.deva@gmail.com (the owner identity)
-	// Assert only what the grants actually allow/deny; see docs/Network-Boundaries.md.
 	"tests": [
 		// --- autogroup:member path (stand-in: a neutral member identity) ---
 		{
-			// Members never reach the Kubernetes operator plane.
 			"src":  "member.example@shikanime.studio",
 			"deny": ["tag:k8s-operator:443"],
 		},
 		{
-			// Members have no raw IP access to infra nodes (SSH is gated separately).
 			"src":  "member.example@shikanime.studio",
 			"deny": ["tag:machine:22"],
 		},
 		{
-			// Members never reach the Automata control ports.
 			"src":  "member.example@shikanime.studio",
 			"deny": ["tag:automata:8642"],
 		},
 		{
-			// Control plane (automata, flux, mirrors, webhook, sync) is admin-only.
 			"src":  "member.example@shikanime.studio",
 			"deny": [
 				"tag:automata:443",
@@ -386,29 +371,24 @@
 			],
 		},
 		{
-			// Members cannot sync with Syncthing peers.
 			"src":  "member.example@shikanime.studio",
 			"deny": ["tag:syncthing:443", "tag:syncthing:22000", "tag:syncthing:21027"],
 		},
 
 		// --- autogroup:it-admin path (stand-in: the owner identity) ---
 		{
-			// Admins reach the Kubernetes operator API.
 			"src":    "shikanime.deva@gmail.com",
 			"accept": ["tag:k8s-operator:443"],
 		},
 		{
-			// Admins may SSH into infra nodes.
 			"src":    "shikanime.deva@gmail.com",
 			"accept": ["tag:machine:22"],
 		},
 		{
-			// Admins reach the Automata control plane.
 			"src":    "shikanime.deva@gmail.com",
 			"accept": ["tag:automata:22", "tag:automata:8642", "tag:automata:9900"],
 		},
 		{
-			// Admins reach the control plane and the consumer tier.
 			"src":    "shikanime.deva@gmail.com",
 			"accept": [
 				"tag:automata:443",
@@ -426,14 +406,12 @@
 			],
 		},
 		{
-			// Admins may sync with Syncthing peers.
 			"src":    "shikanime.deva@gmail.com",
 			"accept": ["tag:syncthing:22000", "tag:syncthing:21027"],
 		},
 
 		// --- non-user / tag-based invariants ---
 		{
-			// Funnel-exposed public nodes stay isolated from internal services.
 			"src":  "tag:web",
 			"deny": ["tag:inference:443"],
 		},
@@ -442,35 +420,23 @@
 			"accept": ["tag:inference:443"],
 		},
 		{
-			// Pods may not pivot into node SSH.
 			"src":  "tag:k8s-node",
 			"deny": ["tag:machine:22"],
 		},
 		{
-			// The Hermes desktop SSH gateway on automata reaches member
-			// devices (telsha IP stand-in) over native sshd.
 			"src":    "tag:automata",
 			"accept": ["100.118.46.28:22"],
 		},
 		{
-			// Clusters must not initiate A2A into workstations. The merged
-			// directional model (PR #1241) permits workstation->cluster only;
-			// the app layer enforces this, and this deny is the network
-			// backstop so a misconfig cannot open the reverse path.
 			"src":  "tag:machine",
 			"deny": ["tag:workstation:9900", "tag:workstation:8642"],
 		},
 		{
-			// Every machine reaches the identity tier (Authelia OIDC, lldap
-			// LDAP) on 443; nothing else on those nodes.
 			"src":    "tag:machine",
 			"accept": ["tag:authelia:443", "tag:lldap:443"],
 			"deny":   ["tag:authelia:9091"],
 		},
 		{
-			// Fleet hosts reach the automata gateway on 443 for a2a only. The
-			// media tier (arr stack) stays with the humans who watch it:
-			// workstations and admins, never the fleet.
 			"src":    "tag:machine",
 			"accept": ["tag:automata:443"],
 			"deny":   [
