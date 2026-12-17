@@ -60,8 +60,9 @@ therefore applies to it-admin **or** any workstation node.
 - `k8s-impersonate` — it-admin → `tag:k8s-operator`.
   cap `tailscale.com/cap/kubernetes` impersonate `system:masters`.
   line 17. Rationale: admin cluster control.
-- `k8s-api` — it-admin + workstation → `tag:k8s-operator:443`.
-  line 104. Rationale: operator API reach.
+- `k8s-api` — it-admin + `tag:automata` → `tag:k8s-operator:443`.
+  line 104. Rationale: operator API reach. #91 renamed the impersonation
+  group and moved this plane off workstations onto automata.
 
 ### Drive Shares
 
@@ -117,13 +118,15 @@ those public nodes, so the tailnet path to them stays usable.
 | `m-dns`              | `tag:blocky`                                          | 53, 443     | 191   |
 
 `m-web` enumerates the per-service tags explicitly: `inference`, `web`,
-`authelia`, `bazarr`, `copyparty`, `forgejo`, `honcho`, `immich`, `jellyfin`,
-`lidarr`, `llama-cpp`, `lldap`, `longhorn`, `maintainerr`, `matrix`,
-`metatube`, `prowlarr`, `qbittorrent`, `radarr`, `seerr`, `sonarr`,
-`vaultwarden`, `victoria-logs`, `victoria-metrics`, `whisparr`, `blocky`.
+`aperture`, `authelia`, `bazarr`, `copyparty`, `flux-receivers`, `forgejo`,
+`honcho`, `immich`, `jellyfin`, `lidarr`, `llama-cpp`, `lldap`, `longhorn`,
+`maintainerr`, `matrix`, `metatube`, `prowlarr`, `qbittorrent`, `radarr`,
+`seerr`, `sonarr`, `vaultwarden`, `victoria-logs`, `victoria-metrics`,
+`whisparr`, `blocky`.
 `tag:blocky` joined the list so members can reach the DNS resolver over HTTPS
 (DoH on 443). #88 added the arr stack tags (`bazarr`, `lidarr`,
-`maintainerr`, `metatube`, `prowlarr`, `whisparr`): the consumer tier.
+`maintainerr`, `metatube`, `prowlarr`, `whisparr`): the consumer tier. #101
+added `tag:flux-receivers` and #105 with #106 added `tag:aperture`.
 
 ## 86 replaced the generic protocol tags (`ftp`, `git`, `ssh`, `bittorrent`)
 
