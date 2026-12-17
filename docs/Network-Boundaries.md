@@ -170,7 +170,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   Rationale: the fleet hosts dial the Automata gateway on 443 for A2A only.
   The same change dropped `tag:machine` from the admin/workstation media-tier
   grant: the arr stack stays with the humans and their member devices. A
-  test (lines 464-478) pins the fleet to `tag:automata:443` and denies
+  test (lines 436-447) pins the fleet to `tag:automata:443` and denies
   `tag:bazarr`, `tag:lidarr`, `tag:maintainerr`, `tag:metatube`,
   `tag:prowlarr`, `tag:whisparr` and `tag:syncthing` on 443.
 - `pod-mesh` — `[tag:k8s-node, 10.244.0.0/16, fd00::/108]` → same, ports `*`.
@@ -183,7 +183,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 - `k8s-egress-dns` — `tag:egress` → `tag:blocky:53`. line 211. Rationale:
   blocky is the tailnet resolver, so egress proxies must reach it on 53 as
   well. `tag:egress` is owned by `tag:k8s-operator`, which mints the
-  ProxyGroup devices. Tests (lines 479-486) pin the allow set — `tag:blocky`
+  ProxyGroup devices. Tests (lines 449-455) pin the allow set — `tag:blocky`
   on 443 and 53, `tag:matrix:443`, `tag:web:443`, `tag:authelia:443` — and
   deny the pivot paths a compromised egress proxy might try: `tag:machine:22`,
   `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:9091`.
@@ -204,9 +204,9 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 
 #### nodeAttrs
 
-- `tag:web` → `funnel`, ingress from the public internet. line 219.
-- `[autogroup:member, tag:machine]` → `drive:share`, `drive:access`. line 223.
-- Three fixed IPs → `mullvad`, exit via Tailscale and Mullvad. lines 226-237.
+- `tag:web` → `funnel`, ingress from the public internet. line 221.
+- `[autogroup:member, tag:machine]` → `drive:share`, `drive:access`. line 225.
+- `100.74.220.28` → `mullvad`, exit via Tailscale and Mullvad. lines 229-232.
 
 ### Tag-Ownership DAG and Blast Radius
 
@@ -251,11 +251,11 @@ Blast-radius notes:
 
 Reachable from outside the tailnet:
 
-- **Funnel on `tag:web`**, lines 218-221 — the only nodeAttrs ingress. The
+- **Funnel on `tag:web`**, lines 221-224 — the only nodeAttrs ingress. The
   attribute grants `tag:web` nodes permission to serve Funnel; the four
   Funnel Ingresses on `:443` (flux-receivers, matrix ×2, copyparty) are the
   enabled ports. Keep them to what must be public.
-- **Mullvad exit nodes**, lines 226-237 — named IPs route egress through
+- **Mullvad exit node**, lines 229-232 — one fixed IP routes egress through
   Mullvad. This is not an inbound surface.
 - **`autogroup:internet`**, line 89 — members (and machines) may egress to the
   internet. It is not an inbound path.
@@ -301,9 +301,9 @@ The findings come from the committed `policy.hujson`. No live diff was performed
 #### Passed Invariants
 
 The non-user deny tests encode correct zero-trust backstops:
-`tag:web`→`tag:inference:443` drop at line 435,
-`tag:k8s-node`→`tag:machine:22` drop at line 440, and
-`tag:machine`→`tag:workstation` A2A drop at line 454. These hold against the
+`tag:web`→`tag:inference:443` drop at line 416,
+`tag:k8s-node`→`tag:machine:22` drop at line 424,
+`tag:machine`→`tag:workstation` A2A drop at line 428. These hold against the
 committed grants. `tag:machine`→`tag:inference:443` was a fourth assertion
 until the fleet hosts' model traffic was measured. It is now a grant
 (`machine-services`, line 186).
@@ -331,7 +331,7 @@ until the fleet hosts' model traffic was measured. It is now a grant
   assertion was invalid and was removed. Current grants do target
   `tag:web`: the consumer tier reaches `tag:web:443` (line 110) and the tag
   marks Funnel-exposed nodes whose traffic arrives from the internet
-  (lines 218-221).
+  (lines 221-224).
 - **G4 — `tests` are now CI-enforced and green.** PR #12's corrected `tests`
   block passes the `test` job, so the remaining invariants are proven, not
   assumed.
