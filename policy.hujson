@@ -107,12 +107,12 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:inference", "tag:web", "tag:aperture", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:flux-receivers", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
+			"dst":  ["tag:inference", "tag:web", "tag:aperture", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
 			"ip":  ["443", "80"],
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["tag:automata", "tag:bazarr", "tag:flux-operator", "tag:flux-receivers", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:prowlarr", "tag:syncthing", "tag:whisparr"],
+			"dst":  ["tag:automata", "tag:bazarr", "tag:flux-operator", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:prowlarr", "tag:syncthing", "tag:whisparr"],
 			"ip":  ["443", "80"],
 		},
 		{
@@ -209,7 +209,7 @@
 		},
 		{
 			"src":  ["tag:egress"],
-			"dst":  ["tag:authelia", "tag:automata", "tag:bazarr", "tag:blocky", "tag:copyparty", "tag:flux-operator", "tag:flux-receivers", "tag:forgejo", "tag:gitea-mirror", "tag:honcho", "tag:immich", "tag:inference", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:syncthing", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:web", "tag:whisparr"],
+			"dst":  ["tag:authelia", "tag:automata", "tag:bazarr", "tag:blocky", "tag:copyparty", "tag:flux-operator", "tag:forgejo", "tag:gitea-mirror", "tag:honcho", "tag:immich", "tag:inference", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:syncthing", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:web", "tag:whisparr"],
 			"ip":  ["443"],
 		},
 		{
@@ -302,7 +302,6 @@
 		"tag:authelia":             ["tag:k8s-operator"],
 		"tag:bazarr":               ["tag:k8s-operator"],
 		"tag:flux-operator":        ["tag:k8s-operator"],
-		"tag:flux-receivers":       ["tag:k8s-operator"],
 		"tag:forgejo":              ["tag:k8s-operator"],
 		"tag:gitea-mirror":         ["tag:k8s-operator"],
 		"tag:honcho":               ["tag:k8s-operator"],
@@ -361,7 +360,6 @@
 			"deny": [
 				"tag:automata:443",
 				"tag:flux-operator:443",
-				"tag:flux-receivers:443",
 				"tag:gitea-mirror:443",
 				"tag:syncthing:443",
 			],
@@ -395,7 +393,6 @@
 				"tag:automata:443",
 				"tag:bazarr:443",
 				"tag:flux-operator:443",
-				"tag:flux-receivers:443",
 				"tag:gitea-mirror:443",
 				"tag:lidarr:443",
 				"tag:maintainerr:443",
