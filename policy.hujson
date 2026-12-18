@@ -230,6 +230,10 @@
 			"target": ["100.74.220.28"],
 			"attr":   ["mullvad"],
 		},
+		{
+			"target": ["100.90.45.19"],
+			"attr":   ["https://tailscale.com/cap/debug-disable-bind-conn-to-interface"],
+		},
 	],
 
 	"ssh": [
