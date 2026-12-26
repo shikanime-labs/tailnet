@@ -77,9 +77,9 @@ therefore applies to it-admin **or** any workstation node.
 - `infra-remote` — it-admin + workstation → member, machine, or catbox
   `:22, 3389, 5900`. line 94. One grant covers SSH, RDP, and VNC into infra.
 - `automata-ctl` — it-admin + workstation → member or `tag:automata`
-  `:22, 8642, 9119, 9900`. line 99. `8642`/`9900` are the Automata control
-  ports, `9119` the Hermes Desktop remote-gateway port, `22` the Hermes
-  desktop SSH gateway.
+  `:22, 8642, 9900`. line 99. `8642`/`9900` are the Automata control
+  ports, `22` the Hermes desktop SSH gateway. The Hermes webapp, which replaced
+  the dashboard on `9119`, is served on `:443`.
 
 ### Restricted Tier
 
@@ -184,9 +184,14 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   blocky is the tailnet resolver, so egress proxies must reach it on 53 as
   well. `tag:egress` is owned by `tag:k8s-operator`, which mints the
   ProxyGroup devices. Tests (lines 449-455) pin the allow set — `tag:blocky`
-  on 443 and 53, `tag:matrix:443`, `tag:web:443`, `tag:authelia:443` — and
-  deny the pivot paths a compromised egress proxy might try: `tag:machine:22`,
-  `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:9091`.
+  on 443 and 53, `tag:matrix:443`, `tag:web:443`, `tag:authelia:443`,
+  `tag:machine:8642` and `:9900` — and deny the pivot paths a compromised
+  egress proxy might try: `tag:machine:22`, `tag:k8s-operator:443`,
+  `tag:workstation:9900`, `tag:authelia:9091`.
+- `k8s-egress-machine` — `tag:egress` → `tag:machine:8642, 9900`. line 218.
+  Rationale: automata runs as a pod in nishir and reaches the hosts' agents over
+  A2A (`9900`) and as Hermes peers through their API server (`8642`); each agent
+  still checks the caller's token.
 
 #### SSH
 
@@ -281,7 +286,7 @@ flowchart LR
 
     ADMIN -->|k8s impersonate system:masters| KOP["tag:k8s-operator"]
     ADMIN -->|22,3389,5900| MACHINE
-    ADMIN -->|8642,9900,9119| AUTO
+    ADMIN -->|8642,9900| AUTO
     ADMIN -->|drive rw| MACHINE
 
     AI -->|1234| MEMBER

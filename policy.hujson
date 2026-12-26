@@ -98,7 +98,7 @@
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
 			"dst":  ["tag:automata"],
-			"ip":  ["22", "8642", "9119", "9900"],
+			"ip":  ["22", "8642", "9900"],
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:automata"],
@@ -214,6 +214,11 @@
 			"src":  ["tag:egress"],
 			"dst":  ["tag:blocky"],
 			"ip":  ["53"],
+		},
+		{
+			"src":  ["tag:egress"],
+			"dst":  ["tag:machine"],
+			"ip":  ["8642", "9900"],
 		},
 	],
 
@@ -434,7 +439,7 @@
 		},
 		{
 			"src":    "tag:egress",
-			"accept": ["tag:blocky:443", "tag:blocky:53", "tag:matrix:443", "tag:web:443", "tag:authelia:443"],
+			"accept": ["tag:blocky:443", "tag:blocky:53", "tag:matrix:443", "tag:web:443", "tag:authelia:443", "tag:machine:8642", "tag:machine:9900"],
 		},
 		{
 			"src":  "tag:egress",
