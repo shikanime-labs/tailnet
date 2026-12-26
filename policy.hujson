@@ -215,6 +215,11 @@
 			"dst":  ["tag:blocky"],
 			"ip":  ["53"],
 		},
+		{
+			"src":  ["tag:egress"],
+			"dst":  ["tag:k8s-node"],
+			"ip":  ["9900"],
+		},
 	],
 
 	"nodeAttrs": [
@@ -434,7 +439,7 @@
 		},
 		{
 			"src":    "tag:egress",
-			"accept": ["tag:blocky:443", "tag:blocky:53", "tag:matrix:443", "tag:web:443", "tag:authelia:443"],
+			"accept": ["tag:blocky:443", "tag:blocky:53", "tag:matrix:443", "tag:web:443", "tag:authelia:443", "tag:k8s-node:9900"],
 		},
 		{
 			"src":  "tag:egress",

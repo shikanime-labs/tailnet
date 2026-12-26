@@ -187,6 +187,9 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   on 443 and 53, `tag:matrix:443`, `tag:web:443`, `tag:authelia:443` — and
   deny the pivot paths a compromised egress proxy might try: `tag:machine:22`,
   `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:9091`.
+- `k8s-egress-a2a` — `tag:egress` → `tag:k8s-node:9900`. line 218. Rationale:
+  automata runs as a pod in nishir and asks the hosts' agents over A2A; each
+  agent still checks the caller's token.
 
 #### SSH
 
