@@ -190,10 +190,11 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 
 | id             | src                                 | dst                              | users         | action | line |
 | -------------- | ----------------------------------- | -------------------------------- | ------------- | ------ | ---- |
-| `ssh-admin`    | `[autogroup:it-admin]`              | `[tag:machine, tag:workstation]` | nonroot, root | accept | 236  |
-| `ssh-automata` | `[tag:automata]`                    | `[tag:machine, tag:workstation]` | nonroot       | accept | 242  |
-| `ssh-builder`  | `[autogroup:it-admin, tag:machine]` | `[tag:server]`                   | builder       | accept | 248  |
-| `ssh-self`     | `[autogroup:member]`                | `[autogroup:self]`               | nonroot       | check  | 254  |
+| `ssh-admin`    | `[autogroup:it-admin]`              | `[tag:machine, tag:workstation]` | nonroot, root | accept | 243  |
+| `ssh-automata` | `[tag:automata]`                    | `[tag:server]`                   | nonroot       | accept | 249  |
+| `ssh-operator` | `[tag:automata]`                    | `[tag:workstation]`              | operator-13o  | accept | 255  |
+| `ssh-builder`  | `[autogroup:it-admin, tag:machine]` | `[tag:server]`                   | builder       | accept | 261  |
+| `ssh-self`     | `[autogroup:member]`                | `[autogroup:self]`               | nonroot       | check  | 267  |
 
 #### autoApprovers
 
