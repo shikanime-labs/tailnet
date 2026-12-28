@@ -116,7 +116,7 @@ those public nodes, so the tailnet path to them stays usable.
 | `m-dns`              | `tag:blocky`                                          | 53, 443     | 191   |
 
 `m-web` enumerates the per-service tags explicitly: `inference`, `web`,
-`aperture`, `authelia`, `bazarr`, `copyparty`, `flux-receivers`, `forgejo`,
+`aperture`, `apps`, `authelia`, `bazarr`, `copyparty`, `flux-receivers`, `forgejo`,
 `honcho`, `immich`, `jellyfin`, `lidarr`, `llama-cpp`, `lldap`, `longhorn`,
 `maintainerr`, `matrix`, `metatube`, `profilarr`, `prowlarr`, `qbittorrent`,
 `radarr`, `seerr`, `sonarr`, `vaultwarden`, `victoria-logs`, `victoria-metrics`,
@@ -199,6 +199,9 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 - Routes `10.244.0.0/16`, `fd00::/108` → `tag:k8s-node`. line 7.
 - Exit node → `tag:server`. line 11.
 - Service `svc:nishir` → `tag:k8s-node`. line 12.
+- Services tagged `tag:apps` → `tag:ingress`. The shared gateway of the web apps
+  every member may open; `tag:ingress` marks the proxies that advertise it and
+  grants no access itself.
 
 #### nodeAttrs
 

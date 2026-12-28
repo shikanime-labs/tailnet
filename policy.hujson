@@ -9,7 +9,10 @@
 		},
 
 		"exitNode": ["tag:server"],
-		"services": {"svc:nishir": ["tag:k8s-node"]},
+		"services": {
+			"svc:nishir": ["tag:k8s-node"],
+			"tag:apps":   ["tag:ingress"],
+		},
 	},
 
 	"grants": [
@@ -112,12 +115,12 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:inference", "tag:web", "tag:aperture", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
+			"dst":  ["tag:inference", "tag:web", "tag:aperture", "tag:apps", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
 			"ip":  ["443", "80"],
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["tag:automata", "tag:bazarr", "tag:flux-operator", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:syncthing", "tag:whisparr"],
+			"dst":  ["tag:apps", "tag:automata", "tag:bazarr", "tag:flux-operator", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:syncthing", "tag:whisparr"],
 			"ip":  ["443", "80"],
 		},
 		{
@@ -329,7 +332,9 @@
 		"tag:copyparty":         ["tag:k8s-operator"],
 		"tag:matrix":            ["tag:k8s-operator"],
 		"tag:syncthing":         ["tag:k8s-operator"],
+		"tag:apps":                ["tag:k8s-operator"],
 		"tag:egress":              ["tag:k8s-operator"],
+		"tag:ingress":             ["tag:k8s-operator"],
 	},
 
 	"tests": [
@@ -376,6 +381,7 @@
 		{
 			"src":    "shikanime.deva@gmail.com",
 			"accept": [
+				"tag:apps:443",
 				"tag:automata:443",
 				"tag:bazarr:443",
 				"tag:flux-operator:443",
@@ -420,6 +426,7 @@
 			"src":    "tag:machine",
 			"accept": ["tag:automata:443"],
 			"deny":   [
+				"tag:apps:443",
 				"tag:bazarr:443",
 				"tag:lidarr:443",
 				"tag:maintainerr:443",
@@ -429,6 +436,10 @@
 				"tag:whisparr:443",
 				"tag:syncthing:443",
 			],
+		},
+		{
+			"src":  "tag:ingress",
+			"deny": ["tag:apps:443", "tag:machine:22", "tag:k8s-operator:443"],
 		},
 		{
 			"src":    "tag:egress",
