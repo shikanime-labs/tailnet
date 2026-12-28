@@ -109,6 +109,11 @@
 			"ip":  ["22", "8642", "9900"],
 		},
 		{
+			"src":  ["autogroup:it-admin", "tag:workstation"],
+			"dst":  ["tag:workstation"],
+			"ip":  ["8642", "9900"],
+		},
+		{
 			"src":  ["autogroup:it-admin", "tag:automata"],
 			"dst":  ["tag:k8s-operator"],
 			"ip":  ["443"],
@@ -352,6 +357,10 @@
 		},
 		{
 			"src":  "member.example@shikanime.studio",
+			"deny": ["tag:workstation:8642", "tag:workstation:9900"],
+		},
+		{
+			"src":  "member.example@shikanime.studio",
 			"deny": [
 				"tag:automata:443",
 				"tag:flux-operator:443",
@@ -376,6 +385,10 @@
 		{
 			"src":    "shikanime.deva@gmail.com",
 			"accept": ["tag:automata:22", "tag:automata:8642", "tag:automata:9900"],
+		},
+		{
+			"src":    "shikanime.deva@gmail.com",
+			"accept": ["tag:workstation:8642", "tag:workstation:9900"],
 		},
 		{
 			"src":    "shikanime.deva@gmail.com",
@@ -414,6 +427,10 @@
 		{
 			"src":  "tag:machine",
 			"deny": ["tag:workstation:9900", "tag:workstation:8642"],
+		},
+		{
+			"src":    "tag:workstation",
+			"accept": ["tag:workstation:8642", "tag:workstation:9900"],
 		},
 		{
 			"src":    "tag:machine",
