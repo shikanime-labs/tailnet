@@ -83,10 +83,8 @@ therefore applies to it-admin **or** any workstation node.
 
 ### Restricted Tier
 
-- `restricted-tier` — it-admin + workstation → `tag:automata`, `tag:bazarr`,
-  `tag:flux-operator`, `tag:flux-receivers`, `tag:gitea-mirror`, `tag:lidarr`,
-  `tag:maintainerr`, `tag:metatube`, `tag:profilarr`, `tag:prowlarr`,
-  `tag:syncthing`, `tag:telsha-webhook`, `tag:whisparr` `:443, 80`. line 114.
+- `restricted-tier` — it-admin + workstation → `tag:apps`, `tag:automata`,
+  `tag:flux-operator`, `tag:gitea-mirror`, `tag:syncthing` `:443, 80`. line 114.
   The control plane (automata, flux, mirrors, webhook, sync) is admin-only; the
   member deny test (lines 359-368) covers exactly those. The arr stack tags left
   the deny list in #88 and are member-reachable through the consumer tier below.
@@ -99,7 +97,7 @@ therefore applies to it-admin **or** any workstation node.
 
 All src `autogroup:member` unless noted:
 
-Service tags sit on the proxies and Ingresses themselves: `tag:jellyfin`,
+Service tags sit on the proxies and Ingresses themselves: `tag:apps`,
 `tag:matrix`, `tag:copyparty`, and more. `tag:web` is the one public marker: the
 services the Funnel exposes to the internet carry it, and it is all the
 `funnel` nodeAttr grants. Members and the Automata tier keep reach to
@@ -116,15 +114,12 @@ those public nodes, so the tailnet path to them stays usable.
 | `m-dns`              | `tag:blocky`                                          | 53, 443     | 191   |
 
 `m-web` enumerates the per-service tags explicitly: `inference`, `web`,
-`aperture`, `apps`, `authelia`, `bazarr`, `copyparty`, `flux-receivers`, `forgejo`,
-`honcho`, `immich`, `jellyfin`, `lidarr`, `llama-cpp`, `lldap`, `longhorn`,
-`maintainerr`, `matrix`, `metatube`, `profilarr`, `prowlarr`, `qbittorrent`,
-`radarr`, `seerr`, `sonarr`, `vaultwarden`, `victoria-logs`, `victoria-metrics`,
-`whisparr`, `blocky`.
+`aperture`, `apps`, `authelia`, `copyparty`, `forgejo`, `lldap`, `matrix`,
+`qbittorrent`, `victoria-logs`, `victoria-metrics`, `blocky`. `tag:apps` is the
+shared gateway in front of 24 web apps, among them the arr stack, Honcho, Immich,
+Jellyfin and Vaultwarden.
 `tag:blocky` joined the list so members can reach the DNS resolver over HTTPS
-(DoH on 443). #88 added the arr stack tags (`bazarr`, `lidarr`,
-`maintainerr`, `metatube`, `prowlarr`, `whisparr`): the consumer tier. #101
-added `tag:flux-receivers` and #105 with #106 added `tag:aperture`.
+(DoH on 443). #105 with #106 added `tag:aperture`.
 
 ## 86 replaced the generic protocol tags (`ftp`, `git`, `ssh`, `bittorrent`)
 
@@ -137,14 +132,14 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 - `inference-egress-member` — `tag:inference` → `[autogroup:member, tag:workstation]:1234`.
   line 159. Rationale: the AI gateway fans out to the LM Studio instances on
   member computers. It reaches nothing else.
-- `automata-services` — `tag:automata` → `tag:honcho`, `tag:inference`,
-  `tag:matrix`, `tag:vaultwarden`, `tag:web` `:443`. line 164. Rationale: honcho
-  is the memory store for the Automata agents, and the matrix homeserver is
-  where they coordinate. `tag:web` covers the public Funnel nodes `matrix` and
+- `automata-services` — `tag:automata` → `tag:inference`, `tag:matrix`,
+  `tag:web` `:443`. line 164. Rationale: the matrix homeserver is where the
+  Automata agents coordinate. Honcho and Vaultwarden sit behind the shared
+  gateway, which agents inside nishir reach without crossing the tailnet.
+  `tag:web` covers the public Funnel nodes `matrix` and
   `copyparty`. Those nodes are the hostnames that the agents dial, for example
   `matrix.taila659a.ts.net`. `tag:inference` is the model gateway the agents
-  call. `tag:vaultwarden` was added in #80: the Hermes vault backend on
-  automata uses the cluster Vaultwarden as its Bitwarden store.
+  call.
 - `automata-desktop-ssh` — `tag:automata` → `[autogroup:member, tag:workstation]:22`.
   line 171. Rationale: the Hermes desktop SSH gateway
   (`automata.i.shikanime.studio`) reaches member devices and workstations over
@@ -169,8 +164,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   The same change dropped `tag:machine` from the admin/workstation media-tier
   grant: the arr stack stays with the humans and their member devices. A
   test (lines 436-447) pins the fleet to `tag:automata:443` and denies
-  `tag:bazarr`, `tag:lidarr`, `tag:maintainerr`, `tag:metatube`,
-  `tag:profilarr`, `tag:prowlarr`, `tag:whisparr` and `tag:syncthing` on 443.
+  `tag:apps` and `tag:syncthing` on 443.
 - `pod-mesh` — `[tag:k8s-node, 10.244.0.0/16, fd00::/108]` → same, ports `*`.
   line 201.
 - `k8s-egress-matrix` — `tag:egress` → `tag:web:443`. Rationale: pods call the
@@ -277,7 +271,7 @@ flowchart LR
 
     MEMBER -->|443| WEB
     MEMBER -->|443| AI
-    MEMBER -->|service ports| SERVICES["service fleet<br/>(copyparty,forgejo,jellyfin,...)"]
+    MEMBER -->|service ports| SERVICES["service fleet<br/>(apps,copyparty,forgejo,...)"]
     MEMBER -->|internet *| INET["autogroup:internet"]
 
     ADMIN -->|k8s impersonate system:masters| KOP["tag:k8s-operator"]
