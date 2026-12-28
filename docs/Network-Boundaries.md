@@ -86,10 +86,10 @@ therefore applies to it-admin **or** any workstation node.
 - `restricted-tier` — it-admin + workstation → `tag:automata`, `tag:bazarr`,
   `tag:flux-operator`, `tag:flux-receivers`, `tag:gitea-mirror`, `tag:lidarr`,
   `tag:maintainerr`, `tag:metatube`, `tag:profilarr`, `tag:prowlarr`,
-  `tag:syncthing`, `tag:telsha-webhook`, `tag:whisparr` `:443, 80`. line 114. The control plane
-  (automata, flux, mirrors, webhook, sync) is admin-only; the member deny
-  test (lines 359-368) covers exactly those. The arr stack tags left the
-  deny list in #88 and are member-reachable through the consumer tier below.
+  `tag:syncthing`, `tag:telsha-webhook`, `tag:whisparr` `:443, 80`. line 114.
+  The control plane (automata, flux, mirrors, webhook, sync) is admin-only; the
+  member deny test (lines 359-368) covers exactly those. The arr stack tags left
+  the deny list in #88 and are member-reachable through the consumer tier below.
 - `admin-syncthing` — it-admin + workstation → `tag:syncthing`
   `:21027, 22000`. line 124. Syncthing discovery and sync moved from the
   member allow-list to this admin-only grant; the member deny test also
