@@ -249,8 +249,14 @@
 		{
 			"action": "accept",
 			"src":    ["tag:automata"],
-			"dst":    ["tag:machine", "tag:workstation"],
+			"dst":    ["tag:server"],
 			"users":  ["autogroup:nonroot"],
+		},
+		{
+			"action": "accept",
+			"src":    ["tag:automata"],
+			"dst":    ["tag:workstation"],
+			"users":  ["operator-13o"],
 		},
 		{
 			"action": "accept",
@@ -267,6 +273,23 @@
 	],
 
 	"sshTests": [
+		{
+			"src":    "tag:automata",
+			"dst":    ["tag:server"],
+			"accept": ["autogroup:nonroot"],
+			"deny":   ["root"],
+		},
+		{
+			"src":    "tag:automata",
+			"dst":    ["tag:workstation"],
+			"accept": ["operator-13o"],
+			"deny":   ["shikanime", "root"],
+		},
+		{
+			"src":    "tag:automata",
+			"dst":    ["tag:machine"],
+			"deny":   ["shikanime", "root"],
+		},
 		{
 			"src":    "shikanime.deva@gmail.com",
 			"dst":    ["tag:machine"],
