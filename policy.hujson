@@ -205,7 +205,7 @@
 		},
 		{
 			"src":  ["tag:egress"],
-			"dst":  ["tag:matrix"],
+			"dst":  ["tag:web"],
 			"ip":  ["443"],
 		},
 		{
@@ -443,7 +443,7 @@
 		},
 		{
 			"src":    "tag:egress",
-			"accept": ["tag:matrix:443", "tag:machine:8642", "tag:machine:9900"],
+			"accept": ["tag:web:443", "tag:machine:8642", "tag:machine:9900"],
 		},
 		{
 			"src":  "tag:egress",
