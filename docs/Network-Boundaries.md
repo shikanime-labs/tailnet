@@ -200,7 +200,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
 - Routes `10.244.0.0/16`, `fd00::/108` → `tag:k8s-node`. line 7.
 - Exit node → `tag:server`. line 11.
 - Service `svc:nishir` → `tag:k8s-node`. line 12.
-- Services tagged `tag:apps` → `tag:ingress`. The shared gateway of the web apps
+- Service `svc:nishir-gateway`, and services tagged `tag:apps` → `tag:ingress`. The shared gateway of the web apps
   every member may open; `tag:ingress` marks the proxies that advertise it and
   grants no access itself.
 

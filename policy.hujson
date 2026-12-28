@@ -10,8 +10,9 @@
 
 		"exitNode": ["tag:server"],
 		"services": {
-			"svc:nishir": ["tag:k8s-node"],
-			"tag:apps":   ["tag:ingress"],
+			"svc:nishir":         ["tag:k8s-node"],
+			"svc:nishir-gateway": ["tag:ingress"],
+			"tag:apps":           ["tag:ingress"],
 		},
 	},
 
