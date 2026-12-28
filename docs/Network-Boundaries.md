@@ -173,10 +173,11 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   `tag:profilarr`, `tag:prowlarr`, `tag:whisparr` and `tag:syncthing` on 443.
 - `pod-mesh` — `[tag:k8s-node, 10.244.0.0/16, fd00::/108]` → same, ports `*`.
   line 201.
-- `k8s-egress-matrix` — `tag:egress` → `tag:matrix:443`. Rationale: pods call the
-  public Matrix addresses by their `ts.net` names. Every other app is reached
+- `k8s-egress-matrix` — `tag:egress` → `tag:web:443`. Rationale: pods call the
+  public Matrix addresses by their `ts.net` names, and those Funnel nodes carry
+  only `tag:web`. Every other app is reached
   inside the cluster, so the egress proxies need no access to it. Tests pin the
-  allow set — `tag:matrix:443`, `tag:machine:8642` and `:9900` — and deny the
+  allow set — `tag:web:443`, `tag:machine:8642` and `:9900` — and deny the
   pivot paths a compromised egress proxy might try: `tag:machine:22`,
   `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:443`,
   `tag:blocky:53`.
