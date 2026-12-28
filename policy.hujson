@@ -107,12 +107,12 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:inference", "tag:web", "tag:aperture", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
+			"dst":  ["tag:inference", "tag:web", "tag:aperture", "tag:authelia", "tag:bazarr", "tag:copyparty", "tag:forgejo", "tag:honcho", "tag:immich", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:whisparr", "tag:blocky"],
 			"ip":  ["443", "80"],
 		},
 		{
 			"src":  ["autogroup:it-admin", "tag:workstation"],
-			"dst":  ["tag:automata", "tag:bazarr", "tag:flux-operator", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:prowlarr", "tag:syncthing", "tag:whisparr"],
+			"dst":  ["tag:automata", "tag:bazarr", "tag:flux-operator", "tag:gitea-mirror", "tag:lidarr", "tag:maintainerr", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:syncthing", "tag:whisparr"],
 			"ip":  ["443", "80"],
 		},
 		{
@@ -207,7 +207,7 @@
 		},
 		{
 			"src":  ["tag:egress"],
-			"dst":  ["tag:authelia", "tag:automata", "tag:bazarr", "tag:blocky", "tag:copyparty", "tag:flux-operator", "tag:forgejo", "tag:gitea-mirror", "tag:honcho", "tag:immich", "tag:inference", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:syncthing", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:web", "tag:whisparr"],
+			"dst":  ["tag:authelia", "tag:automata", "tag:bazarr", "tag:blocky", "tag:copyparty", "tag:flux-operator", "tag:forgejo", "tag:gitea-mirror", "tag:honcho", "tag:immich", "tag:inference", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:syncthing", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:web", "tag:whisparr"],
 			"ip":  ["443"],
 		},
 		{
@@ -325,6 +325,7 @@
 		"tag:longhorn":             ["tag:k8s-operator"],
 		"tag:maintainerr":          ["tag:k8s-operator"],
 		"tag:metatube":             ["tag:k8s-operator"],
+		"tag:profilarr":            ["tag:k8s-operator"],
 		"tag:prowlarr":             ["tag:k8s-operator"],
 		"tag:qbittorrent":          ["tag:k8s-operator"],
 		"tag:radarr":               ["tag:k8s-operator"],
@@ -392,6 +393,7 @@
 				"tag:lidarr:443",
 				"tag:maintainerr:443",
 				"tag:metatube:443",
+				"tag:profilarr:443",
 				"tag:prowlarr:443",
 				"tag:syncthing:443",
 				"tag:whisparr:443",
@@ -432,6 +434,7 @@
 				"tag:lidarr:443",
 				"tag:maintainerr:443",
 				"tag:metatube:443",
+				"tag:profilarr:443",
 				"tag:prowlarr:443",
 				"tag:whisparr:443",
 				"tag:syncthing:443",
