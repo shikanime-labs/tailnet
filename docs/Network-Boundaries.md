@@ -85,8 +85,8 @@ therefore applies to it-admin **or** any workstation node.
 
 - `restricted-tier` — it-admin + workstation → `tag:automata`, `tag:bazarr`,
   `tag:flux-operator`, `tag:flux-receivers`, `tag:gitea-mirror`, `tag:lidarr`,
-  `tag:maintainerr`, `tag:metatube`, `tag:prowlarr`, `tag:syncthing`,
-  `tag:telsha-webhook`, `tag:whisparr` `:443, 80`. line 114. The control plane
+  `tag:maintainerr`, `tag:metatube`, `tag:profilarr`, `tag:prowlarr`,
+  `tag:syncthing`, `tag:telsha-webhook`, `tag:whisparr` `:443, 80`. line 114. The control plane
   (automata, flux, mirrors, webhook, sync) is admin-only; the member deny
   test (lines 359-368) covers exactly those. The arr stack tags left the
   deny list in #88 and are member-reachable through the consumer tier below.
@@ -120,8 +120,8 @@ those public nodes, so the tailnet path to them stays usable.
 `m-web` enumerates the per-service tags explicitly: `inference`, `web`,
 `aperture`, `authelia`, `bazarr`, `copyparty`, `flux-receivers`, `forgejo`,
 `honcho`, `immich`, `jellyfin`, `lidarr`, `llama-cpp`, `lldap`, `longhorn`,
-`maintainerr`, `matrix`, `metatube`, `prowlarr`, `qbittorrent`, `radarr`,
-`seerr`, `sonarr`, `vaultwarden`, `victoria-logs`, `victoria-metrics`,
+`maintainerr`, `matrix`, `metatube`, `profilarr`, `prowlarr`, `qbittorrent`,
+`radarr`, `seerr`, `sonarr`, `vaultwarden`, `victoria-logs`, `victoria-metrics`,
 `whisparr`, `blocky`.
 `tag:blocky` joined the list so members can reach the DNS resolver over HTTPS
 (DoH on 443). #88 added the arr stack tags (`bazarr`, `lidarr`,
@@ -172,7 +172,7 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   grant: the arr stack stays with the humans and their member devices. A
   test (lines 436-447) pins the fleet to `tag:automata:443` and denies
   `tag:bazarr`, `tag:lidarr`, `tag:maintainerr`, `tag:metatube`,
-  `tag:prowlarr`, `tag:whisparr` and `tag:syncthing` on 443.
+  `tag:profilarr`, `tag:prowlarr`, `tag:whisparr` and `tag:syncthing` on 443.
 - `pod-mesh` — `[tag:k8s-node, 10.244.0.0/16, fd00::/108]` → same, ports `*`.
   line 201.
 - `k8s-egress-web` — `tag:egress` → the per-service web tags, `tag:web`
