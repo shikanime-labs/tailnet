@@ -112,8 +112,6 @@ those public nodes, so the tailnet path to them stays usable.
 | `m-qbittorrent`      | `tag:qbittorrent`                                     | 6881        | 129   |
 | `m-copyparty`        | `tag:copyparty`                                       | 21, 22, 990, 12000-12099 | 134   |
 | `m-forgejo-ssh`      | `tag:forgejo`                                         | 22          | 139   |
-| `m-jellyfin`         | `tag:jellyfin`                                        | 1900, 7359  | 144   |
-| `m-matrix`           | `tag:matrix`                                          | 8448        | 149   |
 | `m-workstation-game` | `tag:workstation`                                     | 25565       | 154   |
 | `m-dns`              | `tag:blocky`                                          | 53, 443     | 191   |
 
@@ -175,19 +173,13 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   `tag:profilarr`, `tag:prowlarr`, `tag:whisparr` and `tag:syncthing` on 443.
 - `pod-mesh` — `[tag:k8s-node, 10.244.0.0/16, fd00::/108]` → same, ports `*`.
   line 201.
-- `k8s-egress-web` — `tag:egress` → the per-service web tags, `tag:web`
-  `:443`. line 206. Rationale: tailscale-operator egress proxies carry
-  cluster pod traffic out to tailnet services (manifests milestone
-  _Tailscale-native cluster egress_), so they must reach the app proxies the
-  pods dial.
-- `k8s-egress-dns` — `tag:egress` → `tag:blocky:53`. line 211. Rationale:
-  blocky is the tailnet resolver, so egress proxies must reach it on 53 as
-  well. `tag:egress` is owned by `tag:k8s-operator`, which mints the
-  ProxyGroup devices. Tests (lines 449-455) pin the allow set — `tag:blocky`
-  on 443 and 53, `tag:matrix:443`, `tag:web:443`, `tag:authelia:443`,
-  `tag:machine:8642` and `:9900` — and deny the pivot paths a compromised
-  egress proxy might try: `tag:machine:22`, `tag:k8s-operator:443`,
-  `tag:workstation:9900`, `tag:authelia:9091`.
+- `k8s-egress-matrix` — `tag:egress` → `tag:matrix:443`. Rationale: pods call the
+  public Matrix addresses by their `ts.net` names. Every other app is reached
+  inside the cluster, so the egress proxies need no access to it. Tests pin the
+  allow set — `tag:matrix:443`, `tag:machine:8642` and `:9900` — and deny the
+  pivot paths a compromised egress proxy might try: `tag:machine:22`,
+  `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:443`,
+  `tag:blocky:53`.
 - `k8s-egress-machine` — `tag:egress` → `tag:machine:8642, 9900`. line 218.
   Rationale: automata runs as a pod in nishir and reaches the hosts' agents over
   A2A (`9900`) and as Hermes peers through their API server (`8642`); each agent
