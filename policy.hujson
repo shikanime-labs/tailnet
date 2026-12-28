@@ -147,16 +147,6 @@
 		},
 		{
 			"src":  ["autogroup:member"],
-			"dst":  ["tag:jellyfin"],
-			"ip":  ["1900", "7359"],
-		},
-		{
-			"src":  ["autogroup:member"],
-			"dst":  ["tag:matrix"],
-			"ip":  ["8448"],
-		},
-		{
-			"src":  ["autogroup:member"],
 			"dst":  ["tag:workstation"],
 			"ip":  ["25565"],
 		},
@@ -212,13 +202,8 @@
 		},
 		{
 			"src":  ["tag:egress"],
-			"dst":  ["tag:authelia", "tag:automata", "tag:bazarr", "tag:blocky", "tag:copyparty", "tag:flux-operator", "tag:forgejo", "tag:gitea-mirror", "tag:honcho", "tag:immich", "tag:inference", "tag:jellyfin", "tag:lidarr", "tag:llama-cpp", "tag:lldap", "tag:longhorn", "tag:maintainerr", "tag:matrix", "tag:metatube", "tag:profilarr", "tag:prowlarr", "tag:qbittorrent", "tag:radarr", "tag:seerr", "tag:sonarr", "tag:syncthing", "tag:vaultwarden", "tag:victoria-logs", "tag:victoria-metrics", "tag:web", "tag:whisparr"],
+			"dst":  ["tag:matrix"],
 			"ip":  ["443"],
-		},
-		{
-			"src":  ["tag:egress"],
-			"dst":  ["tag:blocky"],
-			"ip":  ["53"],
 		},
 		{
 			"src":  ["tag:egress"],
@@ -447,11 +432,11 @@
 		},
 		{
 			"src":    "tag:egress",
-			"accept": ["tag:blocky:443", "tag:blocky:53", "tag:matrix:443", "tag:web:443", "tag:authelia:443", "tag:machine:8642", "tag:machine:9900"],
+			"accept": ["tag:matrix:443", "tag:machine:8642", "tag:machine:9900"],
 		},
 		{
 			"src":  "tag:egress",
-			"deny": ["tag:machine:22", "tag:k8s-operator:443", "tag:workstation:9900", "tag:authelia:9091"],
+			"deny": ["tag:machine:22", "tag:k8s-operator:443", "tag:workstation:9900", "tag:authelia:443", "tag:blocky:53"],
 		},
 	],
 }
