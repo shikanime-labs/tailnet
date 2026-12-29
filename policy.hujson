@@ -456,6 +456,10 @@
 			"accept": ["tag:workstation:8642", "tag:workstation:9900"],
 		},
 		{
+			"src":    "tag:workstation",
+			"accept": ["tag:profilarr:443", "tag:profilarr:80"],
+		},
+		{
 			"src":    "tag:machine",
 			"accept": ["tag:authelia:443", "tag:lldap:443"],
 			"deny":   ["tag:authelia:9091"],
@@ -469,6 +473,7 @@
 				"tag:maintainerr:443",
 				"tag:metatube:443",
 				"tag:profilarr:443",
+				"tag:profilarr:80",
 				"tag:prowlarr:443",
 				"tag:whisparr:443",
 				"tag:syncthing:443",
@@ -484,7 +489,7 @@
 		},
 		{
 			"src":  "tag:egress",
-			"deny": ["tag:machine:22", "tag:k8s-operator:443", "tag:workstation:9900", "tag:authelia:443", "tag:blocky:53"],
+			"deny": ["tag:machine:22", "tag:k8s-operator:443", "tag:workstation:9900", "tag:authelia:443", "tag:blocky:53", "tag:profilarr:443", "tag:profilarr:80"],
 		},
 	],
 }
