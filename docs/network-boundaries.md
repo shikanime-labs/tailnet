@@ -174,7 +174,8 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   public Matrix addresses by their `ts.net` names, and those Funnel nodes carry
   only `tag:web`. Every other app is reached
   inside the cluster, so the egress proxies need no access to it. Tests pin the
-  allow set — `tag:web:443`, `tag:machine:8642` and `:9900` — and deny the
+  allow set — `tag:web:443`, `tag:machine:8642` and `:9900`,
+  `svc:nishir-mesh:80` — and deny the
   pivot paths a compromised egress proxy might try: `tag:machine:22`,
   `tag:k8s-operator:443`, `tag:workstation:9900`, `tag:authelia:443`,
   `tag:blocky:53`.
@@ -182,6 +183,10 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   Rationale: automata runs as a pod in nishir and reaches the hosts' agents over
   A2A (`9900`) and as Hermes peers through their API server (`8642`); each agent
   still checks the caller's token.
+- `k8s-egress-mesh` — `tag:egress` → `svc:nishir-mesh:80`. Rationale: the
+  inference gateway sends chat requests to the workstations that serve the
+  model. The egress proxies reach only the Service, none of the workstations'
+  own ports.
 
 #### SSH
 
@@ -202,6 +207,9 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   apps. It carries the tag of each app that has its own, so a grant to any of
   them opens the whole gateway; `tag:ingress` marks the proxies that advertise
   it and grants no access itself.
+- Service `svc:nishir-mesh` → `tag:workstation`. Any workstation may join the
+  mesh; Tailscale routes to one that is online, so every member serves the same
+  model.
 
 #### nodeAttrs
 

@@ -12,6 +12,7 @@
 		"services": {
 			"svc:nishir":         ["tag:k8s-node"],
 			"svc:nishir-gateway": ["tag:ingress"],
+			"svc:nishir-mesh":    ["tag:workstation"],
 		},
 	},
 
@@ -202,6 +203,11 @@
 			"src":  ["tag:egress"],
 			"dst":  ["tag:machine"],
 			"ip":  ["8642", "9900"],
+		},
+		{
+			"src":  ["tag:egress"],
+			"dst":  ["svc:nishir-mesh"],
+			"ip":  ["80"],
 		},
 	],
 
@@ -465,7 +471,7 @@
 		},
 		{
 			"src":    "tag:egress",
-			"accept": ["tag:web:443", "tag:machine:8642", "tag:machine:9900"],
+			"accept": ["tag:web:443", "tag:machine:8642", "tag:machine:9900", "svc:nishir-mesh:80"],
 		},
 		{
 			"src":  "tag:egress",
