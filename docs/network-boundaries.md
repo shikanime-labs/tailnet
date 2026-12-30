@@ -54,15 +54,12 @@ therefore applies to it-admin **or** any workstation node.
 
 ### Kubernetes Operator Plane
 
-- `k8s-impersonate-automata` — `tag:automata` → `tag:k8s-operator`.
-  cap `tailscale.com/cap/kubernetes` impersonate `tailscale:automata`.
-  line 32. Rationale: scoped cluster access for the automata gateway.
 - `k8s-impersonate` — it-admin → `tag:k8s-operator`.
   cap `tailscale.com/cap/kubernetes` impersonate `system:masters`.
   line 17. Rationale: admin cluster control.
 - `k8s-api` — it-admin + `tag:automata` → `tag:k8s-operator:443`.
-  line 104. Rationale: operator API reach. #91 renamed the impersonation
-  group and moved this plane off workstations onto automata.
+  line 102. Rationale: admin access to the operator API. `tag:automata` can
+  still open the port, but it has no Kubernetes grant since #157.
 
 ### Drive Shares
 
