@@ -185,8 +185,8 @@ Syncthing is no longer on this list — it moved to the Restricted Tier above.
   still checks the caller's token.
 - `k8s-egress-mesh` — `tag:egress` → `svc:nishir-mesh:80`. Rationale: the
   inference gateway sends chat requests to the workstations that serve the
-  model. The Service is the only way in: port 80 of the workstations themselves
-  stays closed to the cluster.
+  model. The egress proxies reach only the Service, none of the workstations'
+  own ports.
 
 #### SSH
 
